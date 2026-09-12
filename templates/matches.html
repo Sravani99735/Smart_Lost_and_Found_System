@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Matches{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+
+    <h1>🎯 Automatic Matches</h1>
+
+    <p>
+        Possible matches between reported lost and found items.
+    </p>
+
+</div>
+
+
+{% if rows %}
+
+    {% for row in rows %}
+
+    <div class="match">
+
+        <span class="badge">
+            ✓ MATCH FOUND
+        </span>
+
+        <h2>
+            {{ row["lost_item"] }}
+        </h2>
+
+        <p>
+            <strong>Category:</strong>
+            {{ row["category"] }}
+        </p>
+
+        <p>
+            <strong>Lost Location:</strong>
+            {{ row["lost_location"] }}
+        </p>
+
+        <p>
+            <strong>Lost Date:</strong>
+            {{ row["lost_date"] }}
+        </p>
+
+        <hr>
+
+        <h3>
+            📦 Found Item:
+            {{ row["found_item"] }}
+        </h3>
+
+        <p>
+            <strong>Found Location:</strong>
+            {{ row["found_location"] }}
+        </p>
+
+        <p>
+            <strong>Found Date:</strong>
+            {{ row["found_date"] }}
+        </p>
+
+
+        {% if row["image"] %}
+
+            <p>
+                <strong>Found Item Image:</strong>
+            </p>
+
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='uploads/' + row['image']
+                ) }}"
+                alt="Found Item"
+            >
+
+        {% else %}
+
+            <p>
+                📷 No image uploaded.
+            </p>
+
+        {% endif %}
+
+
+        <div class="buttons">
+
+            <a
+                class="btn success"
+                href="/return/{{ row['lost_id'] }}/{{ row['found_id'] }}"
+                onclick="return confirm('Mark this item as returned?')"
+            >
+                ✓ Mark as Returned
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+<div class="card" style="text-align:center;">
+
+    <h2>🔍 No Matches Yet</h2>
+
+    <p>
+        Matching items will automatically appear here
+        when reliable lost and found details are available.
+    </p>
+
+    <div class="buttons">
+
+        <a class="btn danger" href="/lost">
+            Report Lost Item
+        </a>
+
+        <a class="btn success" href="/found">
+            Report Found Item
+        </a>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

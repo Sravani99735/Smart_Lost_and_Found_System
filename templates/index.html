@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Smart Lost & Found{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+
+    <h1>🔎 Smart Lost & Found</h1>
+
+    <p>
+        A simple offline system to report, match
+        and recover lost belongings.
+    </p>
+
+    <div class="buttons">
+
+        <a class="btn danger" href="/lost">
+            📍 Report Lost Item
+        </a>
+
+        <a class="btn success" href="/found">
+            📦 Report Found Item
+        </a>
+
+        <a class="btn primary" href="/matches">
+            🎯 View Matches
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="stats">
+
+    <div class="stat">
+        <h2>{{ lost_count }}</h2>
+        <p>Lost Items</p>
+    </div>
+
+    <div class="stat">
+        <h2>{{ found_count }}</h2>
+        <p>Found Items</p>
+    </div>
+
+    <div class="stat">
+        <h2>{{ matched_count }}</h2>
+        <p>Matched</p>
+    </div>
+
+    <div class="stat">
+        <h2>{{ returned_count }}</h2>
+        <p>Returned</p>
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <h2>How It Works</h2>
+
+    <p>
+        1️⃣ Report a lost item.
+    </p>
+
+    <p>
+        2️⃣ Report a found item.
+    </p>
+
+    <p>
+        3️⃣ The system compares item details automatically.
+    </p>
+
+    <p>
+        4️⃣ Reliable matches are displayed.
+    </p>
+
+    <p>
+        5️⃣ Once returned, the match disappears from active results.
+    </p>
+
+</div>
+
+{% endblock %}

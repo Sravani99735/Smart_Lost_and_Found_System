@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Report Lost Item{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    <h2>📍 Report Lost Item</h2>
+
+    <p>
+        Enter the details of the item you lost.
+    </p>
+
+    <form method="POST">
+
+        <label>Item Name</label>
+
+        <input
+            type="text"
+            name="item"
+            placeholder="Example: Black Wallet"
+            required
+        >
+
+        <label>Category</label>
+
+        <select name="category" required>
+
+            <option value="">
+                Select Category
+            </option>
+
+            <option>Electronics</option>
+            <option>Documents</option>
+            <option>ID Card</option>
+            <option>Wallet</option>
+            <option>Mobile</option>
+            <option>Bag</option>
+            <option>Keys</option>
+            <option>Books</option>
+            <option>Others</option>
+
+        </select>
+
+        <label>Location</label>
+
+        <input
+            type="text"
+            name="location"
+            placeholder="Example: College Library"
+            required
+        >
+
+        <label>Date Lost</label>
+
+        <input
+            type="date"
+            name="date"
+            required
+        >
+
+        <button class="btn danger" type="submit">
+            Submit Lost Item
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

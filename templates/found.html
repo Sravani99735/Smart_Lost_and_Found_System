@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Report Found Item{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    <h2>📦 Report Found Item</h2>
+
+    <p>
+        Enter the details of the item you found.
+    </p>
+
+    <form
+        method="POST"
+        enctype="multipart/form-data"
+    >
+
+        <label>Item Name</label>
+
+        <input
+            type="text"
+            name="item"
+            placeholder="Example: Black Wallet"
+            required
+        >
+
+        <label>Category</label>
+
+        <select name="category" required>
+
+            <option value="">
+                Select Category
+            </option>
+
+            <option>Electronics</option>
+            <option>Documents</option>
+            <option>ID Card</option>
+            <option>Wallet</option>
+            <option>Mobile</option>
+            <option>Bag</option>
+            <option>Keys</option>
+            <option>Books</option>
+            <option>Others</option>
+
+        </select>
+
+        <label>Location</label>
+
+        <input
+            type="text"
+            name="location"
+            placeholder="Example: College Library"
+            required
+        >
+
+        <label>Date Found</label>
+
+        <input
+            type="date"
+            name="date"
+            required
+        >
+
+        <label>
+            📷 Found Item Image
+            <span style="font-weight:normal;">
+                (Optional)
+            </span>
+        </label>
+
+        <input
+            type="file"
+            name="image"
+            accept="image/*"
+        >
+
+        <button class="btn success" type="submit">
+            Submit Found Item
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

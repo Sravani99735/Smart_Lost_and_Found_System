@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}Smart Lost & Found{% endblock %}
+    </title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background:
+                linear-gradient(135deg,
+                #dff6ff,
+                #eef1ff,
+                #e8fff7);
+            min-height: 100vh;
+            color: #18324a;
+        }
+
+        nav {
+            background: #123b5d;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,.15);
+        }
+
+        nav .logo {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            opacity: .75;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin: 5px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #52677a;
+        }
+
+        .card {
+            background: rgba(255,255,255,.92);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 12px 35px rgba(20,50,80,.13);
+            margin-bottom: 25px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .primary {
+            background: #1976d2;
+            color: white;
+        }
+
+        .success {
+            background: #159957;
+            color: white;
+        }
+
+        .danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .dark {
+            background: #123b5d;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: .9;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit,minmax(180px,1fr));
+            gap: 18px;
+        }
+
+        .stat {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,.08);
+        }
+
+        .stat h2 {
+            font-size: 32px;
+            margin: 5px;
+            color: #1976d2;
+        }
+
+        form input,
+        form select {
+            width: 100%;
+            padding: 13px;
+            margin: 8px 0 15px;
+            border: 1px solid #ccd7df;
+            border-radius: 9px;
+            font-size: 15px;
+        }
+
+        form label {
+            font-weight: bold;
+        }
+
+        .flash {
+            background: white;
+            border-left: 5px solid #1976d2;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .match {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.1);
+        }
+
+        .match img {
+            width: 180px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #dff7e8;
+            color: #137a3a;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #607589;
+        }
+
+        @media(max-width:600px) {
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        🔎 Smart Lost & Found
+    </div>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/lost">Lost</a>
+        <a href="/found">Found</a>
+        <a href="/matches">Matches</a>
+    </div>
+
+</nav>
+
+<div class="container">
+
+    {% with messages = get_flashed_messages() %}
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="flash">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</div>
+
+<footer>
+    Smart Lost & Found System • Offline Hackathon Project
+</footer>
+
+</body>
+</html>
